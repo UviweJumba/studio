@@ -66,13 +66,13 @@ export function EditorPanel() {
             <TabsContent value="ksl" className="h-full m-0">
               <Textarea
                 defaultValue={kslExample}
-                className="h-full text-sm bg-black border-0 rounded-none resize-none font-code focus-visible:ring-0"
+                className="h-full text-sm bg-transparent border-0 rounded-none resize-none font-code focus-visible:ring-0"
               />
             </TabsContent>
             <TabsContent value="dbl" className="h-full m-0">
               <Textarea
                 defaultValue={dblExample}
-                className="h-full text-sm bg-black border-0 rounded-none resize-none font-code focus-visible:ring-0"
+                className="h-full text-sm bg-transparent border-0 rounded-none resize-none font-code focus-visible:ring-0"
               />
             </TabsContent>
           </div>

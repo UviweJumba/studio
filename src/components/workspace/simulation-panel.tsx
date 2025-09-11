@@ -13,7 +13,7 @@ export function SimulationPanel() {
         </div>
         <CardDescription>2D/3D interactive environment</CardDescription>
       </CardHeader>
-      <CardContent className="flex items-center justify-center flex-1 bg-black rounded-md m-6 mt-0">
+      <CardContent className="flex items-center justify-center flex-1 bg-background rounded-md m-6 mt-0">
         <p className="text-sm text-muted-foreground">Simulation Viewport</p>
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
