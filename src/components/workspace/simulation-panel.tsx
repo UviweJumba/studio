@@ -5,7 +5,7 @@ import { Slider } from "@/components/ui/slider";
 
 export function SimulationPanel() {
   return (
-    <Card className="flex flex-col h-full">
+    <Card className="flex flex-col h-full bg-card/80">
       <CardHeader>
         <div className="flex items-center gap-2">
             <Package className="w-5 h-5" />
@@ -14,17 +14,23 @@ export function SimulationPanel() {
         <CardDescription>2D/3D interactive environment</CardDescription>
       </CardHeader>
       <CardContent className="flex items-center justify-center flex-1 bg-background rounded-md m-6 mt-0">
-        <p className="text-sm text-muted-foreground">Simulation Viewport</p>
+        <div className="text-center">
+            <div className="w-32 h-32 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                <span className="text-white text-3xl font-bold">3D</span>
+            </div>
+            <p className="text-muted-foreground">Robot/structure displayed in 3D space</p>
+            <p className="text-muted-foreground/70 text-sm">Overlays: velocity vectors, forces, metrics</p>
+        </div>
       </CardContent>
       <CardFooter className="flex flex-col gap-4">
         <div className="flex items-center justify-center w-full gap-2">
-          <Button variant="outline" size="icon">
+          <Button variant="secondary" >
             <Play className="w-4 h-4" />
           </Button>
-          <Button variant="outline" size="icon">
+          <Button variant="secondary" >
             <Pause className="w-4 h-4" />
           </Button>
-          <Button variant="outline" size="icon">
+          <Button variant="secondary" >
             <StepForward className="w-4 h-4" />
           </Button>
         </div>

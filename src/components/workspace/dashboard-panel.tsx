@@ -17,7 +17,7 @@ const performanceData = [
 
 export function DashboardPanel() {
   return (
-    <Card className="flex flex-col h-full">
+    <Card className="flex flex-col h-full bg-card/80">
       <CardHeader className="flex-row items-center justify-between">
         <div className="flex items-center gap-2">
             <LayoutGrid className="w-5 h-5" />
@@ -28,9 +28,9 @@ export function DashboardPanel() {
             Export
         </Button>
       </CardHeader>
-      <CardContent className="flex-1">
+      <CardContent className="flex-1 -ml-4">
         <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={performanceData} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
+            <LineChart data={performanceData} margin={{ top: 5, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--muted))" />
                 <XAxis dataKey="time" name="Time" unit="s" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
