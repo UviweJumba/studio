@@ -18,6 +18,8 @@ export const TabPanel = ({ panelKey, tabs, activeIndex, onTabChange, onAddTab, o
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
+    if (!tabs || tabs.length === 0) return null;
+
     return (
         <div className="flex flex-col h-full bg-[#252526] border-t border-[#3e3e3e]">
             <div className="flex items-center bg-[#2d2d2d] flex-shrink-0">
@@ -37,17 +39,16 @@ export const TabPanel = ({ panelKey, tabs, activeIndex, onTabChange, onAddTab, o
                     >
                         <span className="mr-2">{tabTypes.find(t => t.id === tab.type)?.icon || '📄'}</span>
                         <span>{tab.title}</span>
-                        {tabs.length > 1 && (
-                            <button
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onCloseTab(panelKey, index);
-                                }}
-                                className="ml-2 hover:bg-gray-600 rounded p-0.5"
-                            >
-                                <X className="w-3 h-3" />
-                            </button>
-                        )}
+                        
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onCloseTab(panelKey, index);
+                            }}
+                            className="ml-2 hover:bg-gray-600 rounded p-0.5"
+                        >
+                            <X className="w-3 h-3" />
+                        </button>
                     </div>
                 ))}
                 <div className="relative" ref={menuRef}>

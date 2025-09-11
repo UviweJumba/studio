@@ -60,7 +60,7 @@ const App = () => {
         if (index < prev[panel]) {
             return { ...prev, [panel]: prev[panel] - 1 };
         }
-        return { ...prev, [panel]: Math.max(0, newTabs.length -1) };
+        return { ...prev, [panel]: Math.max(0, (prev[panel] ? prev[panel].length : 0) - 1) };
     });
   }, []);
   
