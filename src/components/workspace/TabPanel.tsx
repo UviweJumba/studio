@@ -18,12 +18,12 @@ export const TabPanel = ({ panelKey, tabs, activeIndex, onTabChange, onAddTab, o
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    if (!tabs || tabs.length === 0) return null;
+    const showTabs = tabs && tabs.length > 0;
 
     return (
-        <div className="flex flex-col h-full bg-[#252526] border-t border-[#3e3e3e]">
-            <div className="flex items-center bg-[#2d2d2d] flex-shrink-0">
-                {tabs.map((tab, index) => (
+        <div className="flex flex-col h-full bg-[#252526]">
+            <div className="flex items-center bg-[#2d2d2d] flex-shrink-0 border-b border-t border-[#3e3e3e]">
+                {showTabs && tabs.map((tab, index) => (
                     <div
                         key={tab.id}
                         className={`flex items-center px-3 py-2 text-sm cursor-pointer border-r border-[#3e3e3e] ${
@@ -79,7 +79,7 @@ export const TabPanel = ({ panelKey, tabs, activeIndex, onTabChange, onAddTab, o
                 </div>
             </div>
             <div className="flex-1 overflow-auto bg-[#1e1e1e]">
-                {renderTabContent(tabs[activeIndex])}
+                {showTabs && renderTabContent(tabs[activeIndex])}
             </div>
         </div>
     );

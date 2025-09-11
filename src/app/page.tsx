@@ -50,17 +50,17 @@ const App = () => {
   const closeTab = useCallback((panel, index) => {
     setActiveTabs(prev => {
         const newTabs = prev[panel].filter((_, i) => i !== index);
+        
+        const nextActiveIndex = (prevActive) => {
+          if (newTabs.length === 0) return 0;
+          if (index === prevActive) return Math.max(0, index - 1);
+          if (index < prevActive) return prevActive - 1;
+          return prevActive;
+        }
+
+        setActivePanelTab(prevPanelTabs => ({ ...prevPanelTabs, [panel]: nextActiveIndex(prevPanelTabs[panel])}));
+
         return {...prev, [panel]: newTabs};
-    });
-    
-    setActivePanelTab(prev => {
-        if (index === prev[panel] && prev[panel] > 0) {
-            return { ...prev, [panel]: prev[panel] - 1 };
-        }
-        if (index < prev[panel]) {
-            return { ...prev, [panel]: prev[panel] - 1 };
-        }
-        return { ...prev, [panel]: Math.max(0, (prev[panel] ? prev[panel].length : 0) - 1) };
     });
   }, []);
   
@@ -92,7 +92,7 @@ const App = () => {
         if (fromIndex < prev[fromPanel]) {
             newActive[fromPanel] = Math.max(0, prev[fromPanel] - 1);
         } else if(fromIndex === prev[fromPanel]) {
-            newActive[fromPanel] = Math.max(0, prev[fromPanel].length - 2);
+            newActive[fromPanel] = Math.max(0, (activeTabs[fromPanel]?.length || 1) - 2);
         }
         
         newActive[targetPanel] = (activeTabs[targetPanel]?.length || 0);
@@ -134,8 +134,9 @@ const App = () => {
           </Panel>
         )}
 
-        <div className="flex-1 flex flex-col min-w-0" onDragOver={(e) => e.preventDefault()} onDrop={() => handleDrop('center')}>
-            <div className='flex-1 min-h-0'>
+        <div className="flex-1 flex flex-col min-w-0" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.stopPropagation(); handleDrop('center');}}>
+            <div className='flex-1 min-h-0 relative'>
+              {!isPanelVisible('center') && !isPanelVisible('bottom') && <div className="absolute inset-0 bg-[#1e1e1e]"></div>}
               {isPanelVisible('center') && (
                 <TabPanel
                   panelKey="center"
