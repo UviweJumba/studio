@@ -1,7 +1,7 @@
 'use client';
 import React, { useCallback } from 'react';
 
-export const Panel = ({ position, children, isCollapsed, size, setPanelSizes, onDrop }) => {
+export const Panel = ({ position, children, size, setPanelSizes, onDrop }) => {
     
     const handleMouseDown = useCallback((e) => {
         e.preventDefault();
@@ -37,13 +37,12 @@ export const Panel = ({ position, children, isCollapsed, size, setPanelSizes, on
 
     const isHorizontal = position === 'bottom';
     const style = {
-      [isHorizontal ? 'height' : 'width']: isCollapsed ? 0 : size,
-      transition: 'width 0.2s ease, height 0.2s ease',
+      [isHorizontal ? 'height' : 'width']: size,
     };
 
     return (
         <div 
-            className={`relative flex-shrink-0 bg-[#252526] ${isCollapsed ? 'border-none' : ''}`} 
+            className={`relative flex-shrink-0 bg-[#252526]`} 
             style={style}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
@@ -51,12 +50,10 @@ export const Panel = ({ position, children, isCollapsed, size, setPanelSizes, on
               onDrop();
             }}
         >
-            {!isCollapsed && (
-                <div className="h-full w-full flex flex-col">
-                    {children}
-                </div>
-            )}
-            {position !== 'center' && !isCollapsed && (
+            <div className="h-full w-full flex flex-col">
+                {children}
+            </div>
+            {position !== 'center' && (
                 <div
                     onMouseDown={handleMouseDown}
                     className={`absolute z-10 
